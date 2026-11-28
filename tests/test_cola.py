@@ -10,6 +10,18 @@ def _servicio_nuevo():
     return Servicio(repo)
 
 
+def test_ids_no_colisionan():
+    servicio = _servicio_nuevo()
+    trabajos = []
+    for _ in range(3):
+        trabajos.append(servicio.encolar("trabajo_de_prueba"))
+    
+    ids = [trabajo.id for trabajo in trabajos]
+
+    assert len(ids) == len(set(ids))
+
+
+
 def test_encolar_deja_en_pendiente():
     servicio = _servicio_nuevo()
     trabajo = servicio.encolar("limado")
@@ -51,3 +63,4 @@ def test_iniciar_con_id_inexistente():
     servicio = _servicio_nuevo()
     with pytest.raises(TrabajoNoExiste):
         servicio.iniciar(8)
+        

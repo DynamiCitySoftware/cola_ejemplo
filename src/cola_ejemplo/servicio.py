@@ -12,13 +12,11 @@ class TransicionInvalida(ValueError):
 class Servicio:
     def __init__(self, repo: RepoMemoria):
         self.repo = repo
-        self.proximo_id = 1
 
 
     def encolar(self, nombre: str):
-        trabajo = Trabajo(self.proximo_id, nombre, Estado.PENDIENTE)
+        trabajo = self.repo.crear(nombre)
         self.repo.guardar(trabajo)
-        self.proximo_id += 1
         return trabajo
         
 
