@@ -8,7 +8,7 @@ class RepoSqlite:
         self._conexion = sqlite3.connect(self._ruta_a_db)
         self.crear_tabla_trabajos()
     
-    
+
     @staticmethod
     def str_a_estado(str_estado):
         if str_estado == "pendiente":
@@ -74,7 +74,7 @@ class RepoSqlite:
         trabajos = list()
 
         for resultado in resultados:
-            trabajo = Trabajo(resultado[0], resultado[1], resultado[2])
+            trabajo = Trabajo(resultado[0], resultado[1], RepoSqlite.str_a_estado(resultado[2]))
             trabajos.append(trabajo)
 
         return trabajos
