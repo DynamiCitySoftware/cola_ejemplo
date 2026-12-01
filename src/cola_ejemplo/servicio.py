@@ -16,7 +16,6 @@ class Servicio:
 
     def encolar(self, nombre: str):
         trabajo = self.repo.crear(nombre)
-        self.repo.guardar(trabajo)
         return trabajo
         
 
