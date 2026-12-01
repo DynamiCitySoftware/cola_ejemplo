@@ -5,8 +5,16 @@ from cola_ejemplo.servicio import Servicio
 repo = RepoSqlite()
 servicio = Servicio(repo)
 
-servicio.encolar("limado")
-servicio.encolar("torneado")
-servicio.encolar("ensamblado")
+t_1 = servicio.encolar("limado")
+t_2 = servicio.encolar("torneado")
+t_3 = servicio.encolar("ensamblado")
+
+print(repo.leer_todo())
+
+servicio.iniciar(t_1.id)
+
+print(repo.leer_todo())
+
+servicio.terminar(t_1.id)
 
 print(repo.leer_todo())

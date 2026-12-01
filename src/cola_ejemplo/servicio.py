@@ -1,5 +1,5 @@
 from cola_ejemplo.modelos import Trabajo, Estado
-from cola_ejemplo.repo import RepoMemoria
+from cola_ejemplo.repo_sqlite import RepoSqlite
 
 class TrabajoNoExiste(ValueError):
     '''Regla que impide trabajar sobre un trabajo que no pudo obtenerse'''
@@ -10,8 +10,8 @@ class TransicionInvalida(ValueError):
 
 
 class Servicio:
-    def __init__(self, repo: RepoMemoria):
-        self.repo = repo
+    def __init__(self, repo: RepoSqlite):
+        self.repo: RepoSqlite = repo
 
 
     def encolar(self, nombre: str):
@@ -43,7 +43,7 @@ class Servicio:
     
 
     def _exigir(self, id_trabajo: int):
-        trabajo = self.repo.obtener_por_id(id_trabajo)
+        trabajo = self.repo.obtener_trabajo_por_id(id_trabajo)
 
         if not trabajo:
             raise TrabajoNoExiste

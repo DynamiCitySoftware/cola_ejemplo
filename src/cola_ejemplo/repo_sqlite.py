@@ -8,7 +8,8 @@ class RepoSqlite:
         self._conexion = sqlite3.connect(self._ruta_a_db)
         self.crear_tabla_trabajos()
     
-
+    
+    @staticmethod
     def str_a_estado(str_estado):
         if str_estado == "pendiente":
             return Estado.PENDIENTE
@@ -16,6 +17,16 @@ class RepoSqlite:
             return Estado.EN_CURSO
         elif str_estado == "terminado":
             return Estado.TERMINADO
+    
+
+    def obtener_trabajo_por_id(self, id_trabajo: int):
+        sentencia_sql = f"SELECT id, nombre, estado FROM trabajos WHERE id={id_trabajo}"
+        cursor = self._conexion.execute(sentencia_sql)
+        resultado = cursor.fetchone()
+        trabajo = Trabajo(resultado[0], resultado[1], RepoSqlite.str_a_estado(resultado[2]))
+        return trabajo
+
+
         
 
     
